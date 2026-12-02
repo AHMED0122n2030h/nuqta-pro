@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f3d22">
+<title>دفتر النقوط برو</title>
+<style>
+:root{--g:#14532d;--g2:#1b6b3a;--g3:#0f3d22;--gold:#b8860b;--gold2:#d9a826;--bg:#f4f1e8;--card:#fff;--ink:#1c1917;--mut:#78716c;--line:#e7e2d6;--red:#c62828;--blue:#1565c0;--ok:#2e7d32;--sh:0 2px 10px #1c191712}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,system-ui,Arial,sans-serif;font-size:16px}
+body{padding-bottom:96px}
+header{background:linear-gradient(135deg,var(--g3),var(--g2));color:#fff;padding:14px 16px 26px;border-radius:0 0 26px 26px;box-shadow:0 6px 18px #0f3d2255;position:relative}
+.hrow{display:flex;align-items:center;gap:10px;max-width:820px;margin:0 auto}
+.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--gold2),var(--gold));display:grid;place-items:center;font-size:22px;box-shadow:0 2px 8px #0004}
+header h1{margin:0;font-size:19px}header small{opacity:.8;font-size:12px;display:block;margin-top:2px}
+.hb{margin-inline-start:auto;display:flex;gap:8px}
+.ib{width:40px;height:40px;border-radius:12px;background:#ffffff22;color:#fff;border:0;font-size:18px;padding:0}
+main{padding:14px;max-width:820px;margin:-14px auto 0;position:relative}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:var(--sh)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.stat{border-radius:16px;padding:12px 14px;color:#fff;font-size:13px;position:relative;overflow:hidden}
+.stat b{display:block;font-size:23px;margin-top:3px}.stat i{position:absolute;left:10px;top:8px;font-style:normal;font-size:26px;opacity:.25}
+.s-red{background:linear-gradient(135deg,#b71c1c,#e04848)}.s-gold{background:linear-gradient(135deg,#8a6406,#cf9f1f)}.s-gr{background:linear-gradient(135deg,#14532d,#2e8b4a)}.s-bl{background:linear-gradient(135deg,#0d47a1,#2a7be0)}.s-dk{background:linear-gradient(135deg,#292524,#57534e)}
+h2{font-size:17px;margin:2px 0 10px;color:var(--g)}h3{font-size:15px;margin:10px 0 6px}
+label{display:block;font-size:13px;color:var(--mut);margin:9px 0 4px}
+input,select{width:100%;padding:12px;border:1px solid #d6d0c0;border-radius:12px;font:inherit;background:#fffdf8;color:var(--ink)}
+input:focus,select:focus{outline:2px solid #2e7d3255;border-color:var(--g2)}
+button{font:inherit;border:0;border-radius:12px;padding:12px 16px;background:var(--g);color:#fff;font-weight:700;cursor:pointer}
+button.sec{background:#efe9d8;color:var(--g)}button.red{background:var(--red)}button.gd{background:linear-gradient(135deg,var(--gold2),var(--gold))}button.sm{padding:7px 12px;font-size:13px;border-radius:9px}button.w{width:100%}
+button:active{transform:scale(.98)}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>.fit{flex:0 0 auto}
+.person{display:flex;align-items:center;gap:10px;padding:11px 2px;border-bottom:1px solid var(--line)}.person:last-child{border:0}
+.pn{flex:1;min-width:0}.pn b{display:block}.pn span{font-size:12px;color:var(--mut)}
+.code{font-size:11px;background:#efe9d8;color:var(--g);border-radius:6px;padding:1px 6px;margin-inline-end:5px;font-weight:700;display:inline-block}
+.dot{width:12px;height:12px;border-radius:50%;flex:0 0 12px}.dot.red{background:var(--red)}.dot.black{background:#222}.dot.blue{background:var(--blue)}.dot.neg{background:var(--gold)}
+.amt{font-weight:800;font-size:15px;white-space:nowrap}.amt.pos{color:var(--red)}.amt.neg{color:var(--gold)}.amt.z{color:var(--mut)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 2px}.chip{white-space:nowrap;padding:8px 13px;border-radius:20px;background:#efe9d8;color:var(--g);font-size:13px;font-weight:700}.chip.on{background:var(--g);color:#fff}
+.empty{text-align:center;color:var(--mut);padding:18px 8px;font-size:14px}
+.ok{background:#e8f5e9;color:#1b5e20;border-radius:12px;padding:10px;font-weight:700;font-size:14px}.bad{background:#ffebee;color:#b71c1c;border-radius:12px;padding:10px;font-weight:700;font-size:14px}.warn{background:#fff8e1;color:#7a5a00;border-radius:12px;padding:10px;font-size:14px}
+.tabs{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fffffff2;backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:20;justify-content:center}
+.tabs button{flex:1;max-width:120px;background:none;color:var(--mut);padding:6px 2px;font-size:11px;border-radius:12px}.tabs button i{display:block;font-style:normal;font-size:20px}.tabs button.on{color:var(--g);background:#14532d14}
+.sheet{position:fixed;inset:0;background:#0007;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px;animation:up .22s}
+@keyframes up{from{transform:translateY(40px);opacity:.4}}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#1c1917;color:#fff;padding:10px 18px;border-radius:14px;z-index:99;font-size:14px;box-shadow:0 4px 16px #0005}
+.bars{display:flex;align-items:flex-end;gap:10px;height:120px;padding:6px 0}.bars div{flex:1;text-align:center;font-size:11px;color:var(--mut)}.bars span{display:block;background:linear-gradient(180deg,var(--gold2),var(--g2));border-radius:8px 8px 3px 3px;min-height:4px;margin-bottom:4px}.bars em{display:block;font-style:normal;font-weight:800;color:var(--g);font-size:11px}
+.donut{width:96px;height:96px;border-radius:50%;flex:0 0 96px;display:grid;place-items:center}.donut b{background:#fff;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:18px}
+.leg{font-size:13px;line-height:1.9}.leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:6px}
+.pcard{display:flex;justify-content:space-between;align-items:center;border-radius:12px;padding:10px 12px;margin-bottom:6px;border:1px solid var(--line);border-inline-start:6px solid}
+.pcard.red{border-inline-start-color:var(--red)}.pcard.black{border-inline-start-color:#222}.pcard.blue{border-inline-start-color:var(--blue)}.pcard.neg{border-inline-start-color:var(--gold)}
+.tl{border-inline-start:3px solid var(--line);padding-inline-start:12px;margin:6px 8px}.tl div{margin:0 0 10px;font-size:14px}.tl small{display:block;color:var(--mut)}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 20% 0,#1b6b3a,#0f3d22 60%)}
+.login .box{background:#fff;border-radius:26px;padding:24px;width:100%;max-width:400px;box-shadow:0 16px 50px #0006}
+.login .logo{margin:0 auto 10px;width:64px;height:64px;font-size:32px;border-radius:20px}
+.demo{background:#f6f3ec;border:1px dashed #cdbf95;border-radius:14px;padding:10px;margin-top:14px;font-size:13px}
+.demo button{margin:3px 0;width:100%;text-align:right;font-size:13px;font-weight:600}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:10px;font-weight:700}.tag.on{background:#e8f5e9;color:#1b5e20}.tag.off{background:#ffebee;color:#b71c1c}.tag.exp{background:#fff3e0;color:#a35a00}
+.sw{width:54px;height:30px;border-radius:20px;background:#ccc;position:relative;flex:0 0 54px;padding:0}.sw.on{background:var(--ok)}.sw:after{content:"";position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}.sw.on:after{right:27px}
+.banner{background:var(--gold);color:#fff;text-align:center;padding:8px;font-size:13px;font-weight:700}
+@media print{header,.tabs,.noprint,.banner{display:none!important}body{background:#fff;padding:0}.card{box-shadow:none;border:0}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const DBK='nuqta.v2',DK=id=>'nuqta.v2.d.'+id,SK='nuqta.v2.s';
+const $=s=>document.querySelector(s);
+const n=v=>Number(v||0).toLocaleString('en-US');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const norm=s=>String(s||'').normalize('NFKC').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ئ/g,'ي').replace(/ؤ/g,'و').replace(/ة/g,'ه').replace(/[^\u0621-\u063A\u0641-\u064Aa-zA-Z0-9\s]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();
+function lev(a,b){if(a===b)return 0;const m=a.length,k=b.length;if(!m)return k;if(!k)return m;let p=Array.from({length:k+1},(_,i)=>i);for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=k;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c}return p[k]}
+const pad=x=>String(x).padStart(2,'0');
+const ld=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addD=(k,b=new Date())=>{const d=new Date(b);d.setDate(d.getDate()+k);return ld(d)};
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2000)}
+const arD=s=>{try{return new Date(s+'T00:00').toLocaleDateString('ar-EG',{day:'numeric',month:'long',year:'numeric'})}catch(e){return s}};
+
+/* ================= master DB (admin) ================= */
+let M;
+function loadM(){try{M=JSON.parse(localStorage.getItem(DBK))}catch(e){}
+ if(!M){M={admin:{user:'admin',pass:'admin123'},log:[],clients:[
+  {id:'c1',name:'الحاج محمود السيد',user:'mahmoud',pass:'1111',phone:'01001234567',plan:'شهري',price:150,exp:addD(24),locked:false,created:addD(-95),seed:'big'},
+  {id:'c2',name:'أبو عمر - فرقة النور',user:'abuomar',pass:'2222',phone:'01112223344',plan:'سنوي',price:1500,exp:addD(210),locked:false,created:addD(-40),seed:'mid'},
+  {id:'c3',name:'حسن عبد الباسط',user:'hassan',pass:'3333',phone:'01255667788',plan:'شهري',price:150,exp:addD(-6),locked:true,created:addD(-120),seed:'small'}],
+  log:[{t:Date.now()-86400000*2,m:'تم تفعيل حساب: الحاج محمود السيد'},{t:Date.now()-86400000,m:'تم قفل حساب: حسن عبد الباسط (انتهى الاشتراك)'}]};saveM()}}
+const saveM=()=>localStorage.setItem(DBK,JSON.stringify(M));
+const logM=m=>{M.log.unshift({t:Date.now(),m});M.log=M.log.slice(0,40);saveM()};
+loadM();
+
+/* ================= session ================= */
+let sess=null;try{sess=JSON.parse(localStorage.getItem(SK))}catch(e){}
+const setSess=s=>{sess=s;if(s)localStorage.setItem(SK,JSON.stringify(s));else localStorage.removeItem(SK)};
+let ui={tab:'home',q:'',filter:'all',wed:null,rep:'tkhalof',pid:null,sheet:null,err:'',mtab:'dash',lq:'',_fq:false,imp:false};
+
+/* ================= client data ================= */
+let S=null,curC=null;
+function seed(kind){
+ const first=['محمد','أحمد','محمود','علي','حسن','حسين','إبراهيم','عبد الله','مصطفى','سيد','خالد','عمر','يوسف','طارق','عادل','سعيد','ياسر','رمضان','فتحي','جمال','وائل','هاني','صبري','ماهر','نبيل'];
+ const mid=['السيد','عبد الرحمن','فرحات','سليمان','عوض','منصور','رشاد','شحاتة','الجمل','بدوي','زكريا','عطية'];
+ const last=['العربي','أبو زيد','المنياوي','عزام','الشرقاوي','حسانين','قطب','الدسوقي','النجار','أبو العلا'];
+ const vil=['ملوي','دير مواس','أبو قرقاص','سمالوط','بني مزار','العدوة','مغاغة','مطاي','ديروط','المنيا'];
+ const N={big:46,mid:26,small:12}[kind]||0;let r=kind==='big'?7:kind==='mid'?13:21;const rnd=()=>{r=(r*9301+49297)%233280;return r/233280};
+ const pk=a=>a[Math.floor(rnd()*a.length)];
+ const D={people:[],tx:[],weddings:[],events:[],nextCode:1001,settings:{factor:1.3}};
+ const used=new Set();
+ for(let i=0;i<N;i++){let nm;do{nm=pk(first)+' '+pk(mid)+' '+pk(last)}while(used.has(nm));used.add(nm);
+  const p={id:'p'+i,name:nm,village:pk(vil),phone:'01'+Math.floor(rnd()*3)+String(Math.floor(rnd()*1e8)).padStart(8,'0'),code:D.nextCode++};D.people.push(p);
+  const k=rnd();const amt=pk([200,300,500,500,1000,1000,1000,1500,2000,3000]);
+  if(k<.84)D.tx.push({id:'t'+i,pid:p.id,kind:'gave',amt,date:addD(-300-Math.floor(rnd()*500)),note:'فرحه'});
+  else D.tx.push({id:'t'+i,pid:p.id,kind:'got',amt,date:addD(-400),note:'نقّطني زمان'});}
+ if(kind){const w={id:'w1',title:'فرح أحمد',date:addD(-1)};D.weddings.push(w);
+  D.people.forEach((p,i)=>{const prior=D.tx.filter(t=>t.pid===p.id).reduce((a,t)=>a+(t.kind==='gave'?t.amt:-t.amt),0);const k=rnd();
+   let g=0;if(prior>0){if(k<.4)g=prior;else if(k<.55)g=Math.round(prior*1.5/50)*50;else if(k<.68)g=Math.round(prior*.6/50)*50;else if(k<.75)g=0;else g=0}else g=k<.5?pk([200,500,1000]):0;
+   if(g>0)D.tx.push({id:'g'+i,pid:p.id,kind:'got',amt:g,wid:'w1',date:w.date,note:''});});
+  D.weddings.push({id:'w0',title:'فرح العم صابر (السنة اللي فاتت)',date:addD(-380)});
+  D.events=D.people.slice(0,4).map((p,i)=>({id:'e'+i,pid:p.id,date:addD(i===0?0:i===1?1:i*6),note:i===0?'القاعة بعد العشا':'',done:false}));}
+ return D}
+function loadC(c){curC=c;try{S=JSON.parse(localStorage.getItem(DK(c.id)))}catch(e){}
+ if(!S){S=seed(c.seed||'');saveC()}S.events=S.events||[];S.settings=S.settings||{factor:1.3};
+ if(!ui.wed||!S.weddings.find(w=>w.id===ui.wed))ui.wed=S.weddings.length?S.weddings.slice().sort((a,b)=>b.date.localeCompare(a.date))[0].id:null}
+const saveC=()=>{try{localStorage.setItem(DK(curC.id),JSON.stringify(S))}catch(e){toast('تعذر الحفظ')}};
+const txOf=(pid,ex)=>S.tx.filter(t=>t.pid===pid&&!(ex&&t.wid===ex&&t.kind==='got'));
+const bal=(pid,ex)=>txOf(pid,ex).reduce((a,t)=>a+(t.kind==='gave'?t.amt:t.kind==='got'?-t.amt:t.amt),0);
+const color=(p,ex)=>{const t=txOf(p.id,ex);if(!t.length)return 'blue';const b=bal(p.id,ex);return b>0?'red':b<0?'neg':'black'};
+const cd=p=>p&&p.code?`<span class="code">#${p.code}</span>`:'';
+const wed=()=>S.weddings.find(w=>w.id===ui.wed);
+const suggest=b=>Math.round(b*S.settings.factor/50)*50;
+const stTxt=b=>b>0?'ليك '+n(b):b<0?'له '+n(-b):'متصفّي';
+function netCalc(p,wid,amt){const prior=p?bal(p.id,wid):0;const before=p?S.tx.filter(t=>t.pid===p.id&&t.kind==='got'&&t.wid===wid).reduce((a,t)=>a+t.amt,0):0;const total=before+amt;const settled=prior>0?Math.min(prior,total):0;return{prior,total,settled,extra:total-settled,left:prior>0?Math.max(prior-total,0):0}}
+function netHtml(c,amt){const o=[];if(c.prior>0)o.push('كان عليه '+n(c.prior));o.push('جاب '+n(c.total));if(c.prior>0)o.push('اتصفّى '+n(c.settled));if(c.left>0)o.push('فاضل ليك عنده '+n(c.left));else if(c.extra>0)o.push('الزيادة '+n(c.extra)+' له عندك');else o.push('متصفّي تمامًا');return o.join(' · ')}
+function report(w){const out={tkhalof:[],tasfya:[],zyada:[],aqal:[],tot:0,count:0};const got={};S.tx.filter(t=>t.kind==='got'&&t.wid===w.id).forEach(t=>{got[t.pid]=(got[t.pid]||0)+t.amt;out.tot+=t.amt});out.count=Object.keys(got).length;
+ S.people.forEach(p=>{const prior=bal(p.id,w.id),g=got[p.id]||0;
+  if(prior>0&&g===0)out.tkhalof.push({p,prior,g,diff:prior});else if(prior>0&&g===prior)out.tasfya.push({p,prior,g,diff:0});else if(g>0&&g>Math.max(prior,0))out.zyada.push({p,prior:Math.max(prior,0),g,diff:g-Math.max(prior,0)});else if(prior>0&&g>0&&g<prior)out.aqal.push({p,prior,g,diff:prior-g})});
+ Object.values(out).forEach(v=>Array.isArray(v)&&v.sort((a,b)=>b.diff-a.diff));return out}
+function matchPerson(name,village){const k=norm(name),v=norm(village);const cc=String(name).replace(/\D/g,'');if(/^\d{4}$/.test(cc.trim())){const b=S.people.find(p=>String(p.code)===cc);if(b)return{p:b}}
+ if(!k)return{p:null};const by=S.people.filter(p=>norm(p.name)===k);if(v){return{p:by.find(p=>norm(p.village)===v)||null}}if(by.length===1)return{p:by[0]};if(by.length>1)return{p:null,amb:by};return{p:null}}
+function nearM(name,village){const k=norm(name),v=norm(village);if(k.length<3)return[];const th=k.length<=7?1:k.length<=16?2:3;return S.people.map(p=>({p,d:lev(norm(p.name),k)})).filter(x=>x.d>0&&x.d<=th&&(!v||!norm(x.p.village)||lev(norm(x.p.village),v)<=1)).sort((a,b)=>a.d-b.d).slice(0,3).map(x=>x.p)}
+function findOrCreate(name,village){const k=norm(name),v=norm(village);let p=S.people.find(p=>norm(p.name)===k&&norm(p.village)===v);if(!p){p={id:uid(),name:name.trim().replace(/\s+/g,' '),village:(village||'').trim(),phone:'',code:S.nextCode++};S.people.push(p)}return p}
+
+/* ================= shell ================= */
+function render(){
+ if(sess&&sess.role==='client'){const c=M.clients.find(x=>x.id===sess.cid);
+  if(!c){setSess(null)}else if(c.locked&&!sess.imp){setSess(null);ui.err='حسابك اتقفل من الإدارة. كلّم الأدمن عشان يفتحه.'}
+  else if(c.exp<ld()&&!sess.imp){setSess(null);ui.err='الاشتراك انتهى. جدّد الاشتراك عشان تفتح الحساب.'}
+  else if(!curC||curC.id!==c.id)loadC(c)}
+ if(!sess){$('#app').innerHTML=loginV();return}
+ if(sess.role==='admin'){$('#app').innerHTML=adminV();return}
+ const T=[['home','🏠','الرئيسية'],['book','👥','الدفتر'],['wedding','🎊','يوم الفرح'],['reports','📋','الكشوف'],['more','⚙️','المزيد']];
+ const V={home,book,wedding,reports,more}[ui.tab]();
+ $('#app').innerHTML=(sess.imp?`<div class="banner">أنت بتشوف حساب العميل كأدمن · <a href="#" style="color:#fff" onclick="exitImp();return false">رجوع للوحة الإدارة</a></div>`:'')+
+ `<header><div class="hrow"><div class="logo">📒</div><div><h1>دفتر النقوط</h1><small>${esc(curC.name)}</small></div><div class="hb"><button class="ib" onclick="ui.sheet='look';ui.lq='';render();setTimeout(()=>$('#lq')&&$('#lq').focus(),60)">🔍</button></div></div></header><main>${V}</main>
+ <nav class="tabs">${T.map(t=>`<button class="${ui.tab===t[0]?'on':''}" onclick="go('${t[0]}')"><i>${t[1]}</i>${t[2]}</button>`).join('')}</nav>${ui.sheet?sheetV():''}`;
+ if(ui._fq){const q=$('#q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}}
+ const lq=$('#lq');if(lq&&ui._fl){lq.focus();lq.setSelectionRange(lq.value.length,lq.value.length)}}
+function go(t){ui.tab=t;ui.sheet=null;ui._fq=false;render();scrollTo(0,0)}
+
+/* ================= login ================= */
+function loginV(){return `<div class="login"><div class="box"><div class="logo">📒</div><h2 style="text-align:center;font-size:22px;margin:0">دفتر النقوط برو</h2><p style="text-align:center;color:var(--mut);margin:4px 0 14px;font-size:13px">سجّل دخولك عشان تفتح دفترك</p>
+ ${ui.err?`<div class="bad" style="margin-bottom:8px">${esc(ui.err)}</div>`:''}
+ <label>اسم المستخدم</label><input id="lu" autocomplete="off" autocapitalize="off"><label>كلمة السر</label><input id="lp" type="password" onkeydown="if(event.key==='Enter')doLogin()">
+ <button class="w" style="margin-top:14px" onclick="doLogin()">دخول</button>
+ <div class="demo"><b>حسابات التجربة (للعرض)</b><div style="color:var(--mut);margin:2px 0 6px">اضغط على الحساب يتملى لوحده</div>
+ <button class="sec" onclick="fill('admin','admin123')">👑 الأدمن الرئيسي (انت) · admin / admin123</button>
+ <button class="sec" onclick="fill('mahmoud','1111')">👤 عميل: الحاج محمود · mahmoud / 1111</button>
+ <button class="sec" onclick="fill('abuomar','2222')">👤 عميل: أبو عمر · abuomar / 2222</button>
+ <button class="sec" onclick="fill('hassan','3333')">🔒 عميل متقفّل: حسن · hassan / 3333</button></div></div></div>`}
+function fill(u,p){$('#lu').value=u;$('#lp').value=p}
+function doLogin(){const u=$('#lu').value.trim().toLowerCase(),p=$('#lp').value;ui.err='';
+ if(u===M.admin.user&&p===M.admin.pass){setSess({role:'admin'});ui.mtab='dash';return render()}
+ const c=M.clients.find(x=>x.user.toLowerCase()===u&&x.pass===p);
+ if(!c){ui.err='اسم المستخدم أو كلمة السر غلط';return render()}
+ if(c.locked){ui.err='الحساب ده متقفّل من الإدارة. كلّم الأدمن عشان يفتحه.';return render()}
+ if(c.exp<ld()){ui.err='الاشتراك انتهى بتاريخ '+arD(c.exp)+'. جدّد عشان تفتح الحساب.';return render()}
+ c.last=Date.now();saveM();setSess({role:'client',cid:c.id});ui.tab='home';ui.wed=null;curC=null;render()}
+function logout(){setSess(null);curC=null;ui.err='';ui.sheet=null;render()}
+
+/* ================= admin ================= */
+function cStats(c){let D;try{D=JSON.parse(localStorage.getItem(DK(c.id)))}catch(e){}if(!D)D=seed(c.seed||'');const tot=D.tx.filter(t=>t.kind==='got').reduce((a,t)=>a+t.amt,0);return{people:D.people.length,weds:D.weddings.length,tot}}
+const stateOf=c=>c.locked?['off','متقفّل']:c.exp<ld()?['exp','منتهي']:['on','شغّال'];
+function adminV(){
+ const act=M.clients.filter(c=>!c.locked&&c.exp>=ld()),rev=act.reduce((a,c)=>a+(c.plan==='سنوي'?c.price/12:c.price),0);
+ const soon=M.clients.filter(c=>!c.locked&&c.exp>=ld()&&c.exp<=addD(7));
+ const T=[['dash','📊','الرئيسية'],['cl','👥','العملاء'],['set','⚙️','إعدادات']];
+ let b='';
+ if(ui.mtab==='dash')b=`<div class="grid"><div class="stat s-gr"><i>👥</i>العملاء<b>${M.clients.length}</b></div><div class="stat s-bl"><i>✅</i>شغّالين<b>${act.length}</b></div><div class="stat s-red"><i>🔒</i>متقفّلين<b>${M.clients.filter(c=>c.locked).length}</b></div><div class="stat s-gold"><i>💰</i>دخل شهري<b>${n(Math.round(rev))} ج</b></div></div>
+ ${soon.length?`<div class="warn" style="margin-top:12px">⏰ اشتراكات بتنتهي خلال أسبوع: ${soon.map(c=>esc(c.name)).join('، ')}</div>`:''}
+ <div class="card" style="margin-top:12px"><h2>آخر النشاط</h2>${M.log.slice(0,8).map(l=>`<div class="person"><div class="pn"><b style="font-weight:600;font-size:14px">${esc(l.m)}</b><span>${new Date(l.t).toLocaleString('ar-EG')}</span></div></div>`).join('')}</div>`;
+ else if(ui.mtab==='cl')b=`<button class="w gd" onclick="ui.sheet='newc';render()">➕ عميل جديد</button><div style="height:10px"></div>`+M.clients.map(c=>{const s=stateOf(c),st=cStats(c);return `<div class="card"><div class="row"><div><b>${esc(c.name)}</b><div style="font-size:12px;color:var(--mut)">@${esc(c.user)} · ${esc(c.phone)}</div></div><div class="fit" style="text-align:left"><span class="tag ${s[0]}">${s[1]}</span></div></div>
+ <div style="font-size:13px;color:var(--mut);margin:8px 0">اشتراك ${esc(c.plan)} (${n(c.price)} ج) · ينتهي ${arD(c.exp)}<br>${st.people} شخص · ${st.weds} فرح · إجمالي نقوط ${n(st.tot)} ج</div>
+ <div class="row" style="margin-bottom:8px"><span style="font-weight:700;font-size:14px">${c.locked?'مقفول':'شغّال'} (قفل / فتح فوري)</span><button class="sw fit ${c.locked?'':'on'}" onclick="toggleLock('${c.id}')"></button></div>
+ <div class="row"><button class="sm sec" onclick="renew('${c.id}')">🔄 جدّد 30 يوم</button><button class="sm sec" onclick="impersonate('${c.id}')">👁 افتح حسابه</button><button class="sm sec" onclick="ui.sheet='editc:${c.id}';render()">✏️ تعديل</button></div></div>`}).join('');
+ else b=`<div class="card"><h2>بيانات الأدمن</h2><div style="font-size:14px;color:var(--mut)">المستخدم: ${esc(M.admin.user)}</div><label>غيّر كلمة سر الأدمن</label><input id="ap" type="password" placeholder="كلمة سر جديدة"><button class="w" style="margin-top:10px" onclick="setAdminPass()">حفظ</button></div>
+ <div class="card"><h2>صلاحيات</h2><div style="font-size:14px;line-height:1.9">• كل عميل يشوف دفتره بس.<br>• انت تقفل وتفتح أي حساب في أي وقت، والعميل يتفصل فورًا.<br>• الاشتراك لو خلص الحساب بيتقفل لوحده.<br>• تقدر تفتح حساب أي عميل للدعم.</div></div>
+ <div class="card"><button class="red w" onclick="if(confirm('تمسح كل بيانات العرض وترجع من الأول؟')){Object.keys(localStorage).filter(k=>k.startsWith('nuqta.v2')).forEach(k=>localStorage.removeItem(k));location.reload()}">إعادة ضبط بيانات العرض</button></div>`;
+ return `<header><div class="hrow"><div class="logo">👑</div><div><h1>لوحة الأدمن الرئيسي</h1><small>تحكم كامل في كل العملاء</small></div><div class="hb"><button class="ib" onclick="logout()">⎋</button></div></div></header><main>${b}</main><nav class="tabs">${T.map(t=>`<button class="${ui.mtab===t[0]?'on':''}" onclick="ui.mtab='${t[0]}';render()"><i>${t[1]}</i>${t[2]}</button>`).join('')}</nav>${ui.sheet?adminSheet():''}`}
+function adminSheet(){
+ if(ui.sheet==='newc')return `<div class="sheet" onclick="if(event.target===this){ui.sheet=null;render()}"><div><h2>عميل جديد</h2><label>الاسم</label><input id="cn"><label>رقم التليفون</label><input id="cph" inputmode="tel"><label>اسم المستخدم</label><input id="cu" autocapitalize="off"><label>كلمة السر</label><input id="cp"><label>الاشتراك</label><select id="cpl"><option value="شهري|150">شهري - 150 ج</option><option value="سنوي|1500">سنوي - 1500 ج</option></select><div class="row" style="margin-top:14px"><button onclick="addClient()">إنشاء الحساب</button><button class="sec" onclick="ui.sheet=null;render()">إلغاء</button></div></div></div>`;
+ if(ui.sheet.startsWith('editc:')){const c=M.clients.find(x=>x.id===ui.sheet.slice(6));return `<div class="sheet" onclick="if(event.target===this){ui.sheet=null;render()}"><div><h2>تعديل ${esc(c.name)}</h2><label>الاسم</label><input id="cn" value="${esc(c.name)}"><label>كلمة السر</label><input id="cp" value="${esc(c.pass)}"><label>تاريخ انتهاء الاشتراك</label><input id="ce" type="date" value="${c.exp}"><div class="row" style="margin-top:14px"><button onclick="saveClient('${c.id}')">حفظ</button><button class="red fit" onclick="delClient('${c.id}')">حذف</button></div></div></div>`}
+ return ''}
+function toggleLock(id){const c=M.clients.find(x=>x.id===id);c.locked=!c.locked;logM((c.locked?'تم قفل حساب: ':'تم فتح حساب: ')+c.name);render();toast(c.locked?'اتقفل الحساب فورًا':'اتفتح الحساب')}
+function renew(id){const c=M.clients.find(x=>x.id===id);const b=c.exp>ld()?c.exp:ld();c.exp=addD(30,new Date(b+'T00:00'));if(c.locked&&confirm('الحساب متقفّل. تفتحه كمان؟'))c.locked=false;logM('تجديد اشتراك: '+c.name);render();toast('اتجدد لحد '+arD(c.exp))}
+function impersonate(id){curC=null;setSess({role:'client',cid:id,imp:true});ui.tab='home';ui.wed=null;render()}
+function exitImp(){setSess({role:'admin'});curC=null;ui.mtab='cl';render()}
+function addClient(){const nm=$('#cn').value.trim(),u=$('#cu').value.trim(),p=$('#cp').value.trim();if(!nm||!u||!p)return toast('كمّل الاسم واسم المستخدم وكلمة السر');if(M.clients.some(c=>c.user.toLowerCase()===u.toLowerCase()))return toast('اسم المستخدم مستخدم قبل كده');
+ const [pl,pr]=$('#cpl').value.split('|');M.clients.push({id:'c'+uid(),name:nm,user:u,pass:p,phone:$('#cph').value.trim(),plan:pl,price:+pr,exp:addD(pl==='سنوي'?365:30),locked:false,created:ld(),seed:''});logM('حساب جديد: '+nm);ui.sheet=null;render();toast('اتعمل الحساب')}
+function saveClient(id){const c=M.clients.find(x=>x.id===id);c.name=$('#cn').value.trim()||c.name;c.pass=$('#cp').value.trim()||c.pass;c.exp=$('#ce').value||c.exp;saveM();ui.sheet=null;render();toast('اتحفظ')}
+function delClient(id){if(!confirm('تحذف العميل وكل بياناته؟'))return;const c=M.clients.find(x=>x.id===id);M.clients=M.clients.filter(x=>x.id!==id);localStorage.removeItem(DK(id));logM('حذف حساب: '+c.name);ui.sheet=null;render()}
+function setAdminPass(){const v=$('#ap').value;if(v.length<4)return toast('4 حروف على الأقل');M.admin.pass=v;saveM();toast('اتغيرت كلمة السر')}
+
+/* ================= client screens ================= */
+function schedule(){const t=ld(),tm=addD(1);const E=S.events.filter(e=>!e.done).sort((a,b)=>a.date.localeCompare(b.date));
+ const g=[['🔥 النهارده',E.filter(e=>e.date===t)],['🌙 بكرة',E.filter(e=>e.date===tm)],['⏭ جاي',E.filter(e=>e.date>tm)],['⚠️ فاتت ولسه ما اتسجلتش',E.filter(e=>e.date<t)]];
+ return `<div class="card"><div class="row"><h2 style="margin:0">📅 جدول الأفراح</h2><button class="fit sm" onclick="ui.sheet='evform';render()">➕ فرح</button></div>${E.length?'':'<div class="empty">مفيش أفراح متسجلة. اضغط ➕ وضيف فرح حد.</div>'}
+ ${g.map(([ti,a])=>a.length?`<h3>${ti} (${a.length})</h3>`+a.map(evCard).join(''):'').join('')}</div>`}
+function evCard(e){const p=S.people.find(x=>x.id===e.pid)||{name:'؟'};const b=bal(p.id);let st,cl;
+ if(b<0){st=`له عندك ${n(-b)} · المقترح تنقّطه ${n(suggest(-b))}`;cl='neg'}else if(b>0){st=`ليك عنده ${n(b)}`;cl='pos'}else{st=S.tx.some(t=>t.pid===p.id)?'متصفّي':'مفيش حساب بينكم';cl='z'}
+ return `<div class="person" style="align-items:flex-start"><div class="pn"><b>${cd(p)}${esc(p.name)}</b><span>${esc(p.village||'')} · ${arD(e.date)}${e.note?' · '+esc(e.note):''}</span><div class="amt ${cl}" style="margin-top:4px;font-size:13px">${st}</div></div><div style="display:flex;flex-direction:column;gap:6px"><button class="sm" onclick="evGave('${e.id}')">نقّطته</button><button class="sec sm" onclick="evDel('${e.id}')">حذف</button></div></div>`}
+function home(){let owed=0,owe=0,red=0;S.people.forEach(p=>{const b=bal(p.id);if(b>0){owed+=b;red++}else if(b<0)owe+=-b});
+ const ws=S.weddings.slice().sort((a,b)=>a.date.localeCompare(b.date));const rs=ws.map(w=>({w,t:report(w).tot}));const mx=Math.max(1,...rs.map(x=>x.t));
+ const lw=ws.slice().sort((a,b)=>b.date.localeCompare(a.date))[0],R=lw?report(lw):null;
+ const parts=R?[[R.tkhalof.length,'#c62828','تخلفات'],[R.tasfya.length,'#222','تصفية'],[R.zyada.length,'#2e7d32','زيادة'],[R.aqal.length,'#d9a826','أقل']]:[];const tt=parts.reduce((a,x)=>a+x[0],0)||1;let acc=0;const cg=parts.map(x=>{const a=acc;acc+=x[0]/tt*100;return `${x[1]} ${a}% ${acc}%`}).join(',');
+ return `<div class="grid"><div class="stat s-red"><i>📥</i>ليك عند الناس<b>${n(owed)}</b></div><div class="stat s-gold"><i>📤</i>عليك للناس<b>${n(owe)}</b></div><div class="stat s-gr"><i>👥</i>عدد الناس<b>${S.people.length}</b></div><div class="stat s-bl"><i>🔴</i>ناس ليك عندهم<b>${red}</b></div></div>
+ <div style="height:12px"></div>${schedule()}
+ ${rs.length?`<div class="card"><h2>إجمالي النقوط في كل فرح</h2><div class="bars">${rs.slice(-5).map(x=>`<div><em>${n(x.t)}</em><span style="height:${Math.max(4,x.t/mx*80)}px"></span>${esc(x.w.title.slice(0,12))}</div>`).join('')}</div></div>`:''}
+ ${R&&R.tot?`<div class="card"><h2>آخر فرح: ${esc(lw.title)}</h2><div class="row" style="gap:14px"><div class="donut" style="background:conic-gradient(${cg})"><b>${R.count}</b></div><div class="leg">${parts.map(x=>`<div><i style="background:${x[1]}"></i>${x[2]}: <b>${x[0]}</b></div>`).join('')}</div></div><button class="sec w" style="margin-top:10px" onclick="ui.wed='${lw.id}';go('reports')">افتح الكشوف</button></div>`:''}
+ <div class="card"><div class="row"><button onclick="openPerson()">➕ شخص جديد</button><button class="gd" onclick="go('wedding')">🎊 يوم الفرح</button></div></div>`}
+function personRow(p){const b=bal(p.id),c=color(p);return `<div class="person" onclick="ui.pid='${p.id}';ui.sheet='person';render()"><span class="dot ${c}"></span><div class="pn"><b>${cd(p)}${esc(p.name)}</b><span>${esc(p.village||'بدون بلد')}</span></div><div class="amt ${b>0?'pos':b<0?'neg':'z'}">${stTxt(b)}</div></div>`}
+function book(){let L=S.people.slice();const q=norm(ui.q);if(q)L=L.filter(p=>norm(p.name).includes(q)||norm(p.village).includes(q)||(/^\d{3,}$/.test(ui.q.trim())&&String(p.code).includes(ui.q.trim())));
+ const f=ui.filter;if(f!=='all')L=L.filter(p=>f==='neg'?bal(p.id)<0:color(p)===f);L.sort((a,b)=>bal(b.id)-bal(a.id)||a.name.localeCompare(b.name,'ar'));
+ const vs=[...new Set(S.people.map(p=>p.village).filter(Boolean))];
+ return `<div class="card"><input id="q" placeholder="🔍 اسم، بلد أو كود (1001)" value="${esc(ui.q)}" oninput="ui.q=this.value;ui._fq=true;render()"><div class="chips">${[['all','الكل'],['red','🔴 ليك عندهم'],['black','⚫ متصفّيين'],['blue','🔵 وشوش جديدة'],['neg','🟠 له عندك']].map(x=>`<span class="chip ${f===x[0]?'on':''}" onclick="ui.filter='${x[0]}';ui._fq=false;render()">${x[1]}</span>`).join('')}</div><button class="w" onclick="openPerson()">➕ شخص جديد</button></div>
+ <div class="card"><div style="font-size:12px;color:var(--mut);margin-bottom:4px">${L.length} نتيجة</div>${L.length?L.map(personRow).join(''):'<div class="empty">مفيش نتائج</div>'}</div>
+ ${vs.length&&!q?`<div class="card"><h2>صفحات البلاد</h2><div class="chips" style="flex-wrap:wrap">${vs.map(v=>`<span class="chip" onclick="ui.q='${esc(v)}';ui._fq=false;render()">${esc(v)} (${S.people.filter(p=>p.village===v).length})</span>`).join('')}</div></div>`:''}`}
+function wedding(){
+ if(!S.weddings.length)return `<div class="card"><h2>فرحك</h2><label>اسم الفرح</label><input id="wt" placeholder="فرح عمرو"><label>التاريخ</label><input id="wd" type="date" value="${ld()}"><button class="w" style="margin-top:12px" onclick="addWedding()">حفظ الفرح</button></div>`;
+ const w=wed()||S.weddings[0],r=report(w),E=S.tx.filter(t=>t.kind==='got'&&t.wid===w.id).slice().reverse();
+ return `<div class="card"><label>الفرح</label><div class="row"><select onchange="ui.wed=this.value;render()">${S.weddings.map(x=>`<option value="${x.id}" ${x.id===w.id?'selected':''}>${esc(x.title)} - ${x.date}</option>`).join('')}</select><button class="sec fit sm" onclick="ui.sheet='newwed';render()">➕</button></div></div>
+ <div class="grid"><div class="stat s-gr"><i>💵</i>إجمالي النقوط<b>${n(r.tot)}</b></div><div class="stat s-bl"><i>🙋</i>عدد الناس<b>${r.count}</b></div></div><div style="height:12px"></div>
+ <div class="card"><h2>تسجيل نقطة</h2>${ui.last?`<div class="ok" style="margin-bottom:10px">✔ اتسجل: ${esc(ui.last.name)} ${n(ui.last.amt)}<br><span style="font-weight:600">${esc(ui.last.txt)}</span></div>`:''}
+ <label>الاسم أو الكود</label><input id="en" placeholder="محمد أحمد أو 1005" autocomplete="off" oninput="sugg();preview()"><div id="sg"></div>
+ <label>البلد</label><input id="ev" list="vl" oninput="preview()"><datalist id="vl">${[...new Set(S.people.map(p=>p.village).filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join('')}</datalist>
+ <label>المبلغ</label><input id="ea" type="number" inputmode="numeric" placeholder="1000" oninput="preview()" onkeydown="if(event.key==='Enter')addGot()"><div class="chips">${[200,500,1000,1500,2000].map(a=>`<span class="chip" onclick="$('#ea').value=${a};preview()">${a}</span>`).join('')}</div>
+ <div id="eh" style="margin:8px 0;min-height:20px"></div><button class="w" onclick="addGot()">✅ سجّل في الدفتر</button></div>
+ <div class="card"><h2>آخر التسجيلات</h2>${E.length?E.slice(0,30).map(t=>{const p=S.people.find(x=>x.id===t.pid)||{name:'؟',village:''};return `<div class="person"><div class="pn"><b>${cd(p)}${esc(p.name)}</b><span>${esc(p.village)}</span></div><div class="amt">${n(t.amt)}</div><button class="sec sm fit" onclick="delTx('${t.id}')">حذف</button></div>`}).join(''):'<div class="empty">لسه مفيش تسجيلات</div>'}</div>
+ <div class="card"><h2>عدّ الفلوس</h2><label>الفلوس اللي في الشنطة</label><input id="cash" type="number" inputmode="numeric" oninput="cashChk(${r.tot})"><div id="cr" style="margin-top:10px"></div></div>`}
+function preview(){const el=$('#eh');if(!el)return;const w=wed(),name=$('#en').value,vil=$('#ev').value,amt=Number($('#ea').value);const m=matchPerson(name,vil);if(!name.trim()&&!m.p){el.innerHTML='';return}
+ if(m.amb){el.innerHTML=`<div class="bad">فيه أكتر من واحد بنفس الاسم (${m.amb.map(x=>esc(x.village||'بدون بلد')).join('، ')}). اكتب البلد.</div>`;return}
+ if(!m.p){const nr=nearM(name,vil),key=norm(name)+'|'+norm(vil);if(nr.length&&ui.fn!==key){el.innerHTML=`<div class="warn"><b>قصدك مين؟</b>${nr.map(x=>`<button class="sec sm w" style="margin:4px 0;text-align:right" onclick="pick('${x.id}')">#${x.code} ${esc(x.name)} · ${esc(x.village||'')} · ${stTxt(bal(x.id))}</button>`).join('')}<button class="sm w" onclick="ui.fn='${key.replace(/'/g,'')}';preview()">لا، شخص جديد</button></div>`;return}
+  el.innerHTML=`<div style="color:var(--mut);font-size:13px">شخص جديد، هيتضاف للدفتر</div>`+(amt>0?`<div class="ok" style="margin-top:6px">${netHtml(netCalc(null,w.id,amt))}</div>`:'');return}
+ const pr=bal(m.p.id,w.id);let h=`<div style="font-size:13px;color:var(--mut)">${esc(m.p.name)} · ${esc(m.p.village||'')}: ${pr>0?'ليك عنده '+n(pr):pr<0?'له عندك '+n(-pr):'متصفّي'}</div>`;if(amt>0){const c=netCalc(m.p,w.id,amt);h+=`<div class="${c.left>0?'bad':'ok'}" style="margin-top:6px">${netHtml(c)}</div>`}el.innerHTML=h}
+function pick(id){const p=S.people.find(x=>x.id===id);$('#en').value=p.name;$('#ev').value=p.village;$('#sg').innerHTML='';preview();$('#ea').focus()}
+function sugg(){const v=$('#en').value,q=norm(v),box=$('#sg');const code=/^\d{3,}$/.test(v.trim());if(q.length<2&&!code){box.innerHTML='';return}
+ const m=S.people.filter(p=>norm(p.name).includes(q)||(code&&String(p.code).includes(v.trim()))).slice(0,5);box.innerHTML=m.length?`<div style="border:1px solid var(--line);border-radius:12px;margin-top:6px">${m.map(p=>`<div style="padding:9px 12px;border-bottom:1px solid var(--line)" onclick="pick('${p.id}')"><b>${cd(p)}${esc(p.name)}</b> <span style="color:var(--mut);font-size:12px">${esc(p.village)}</span> <span class="tag on" style="float:left">${stTxt(bal(p.id))}</span></div>`).join('')}</div>`:''}
+function cashChk(t){const v=Number($('#cash').value),el=$('#cr');if(!$('#cash').value){el.innerHTML='';return}const d=v-t;el.innerHTML=d===0?`<div class="ok">✔ الفلوس مطابقة للدفتر (${n(t)})</div>`:`<div class="bad">${d>0?'زيادة':'عجز'} ${n(Math.abs(d))} عن الدفتر (${n(t)})</div>`}
+function addGot(){const w=wed();if(!w)return;const name=$('#en').value.trim(),amt=Number($('#ea').value);const m=matchPerson(name,$('#ev').value);if(!name&&!m.p)return toast('اكتب الاسم');if(!(amt>0))return toast('اكتب المبلغ');if(m.amb)return toast('اكتب البلد');
+ if(!m.p){const nr=nearM(name,$('#ev').value);if(nr.length&&ui.fn!==norm(name)+'|'+norm($('#ev').value)){preview();return toast('اختار الاسم المقصود')}}
+ const c=netCalc(m.p,w.id,amt);const p=m.p||findOrCreate(name,$('#ev').value);S.tx.push({id:uid(),pid:p.id,kind:'got',amt,wid:w.id,date:w.date,note:''});ui.last={name:p.name,amt,txt:netHtml(c)};saveC();render();toast('اتسجل: '+p.name+' '+n(amt));setTimeout(()=>{const e=$('#en');e&&e.focus()},60)}
+function delTx(id){if(!confirm('تحذف التسجيل؟'))return;S.tx=S.tx.filter(t=>t.id!==id);saveC();render()}
+function addWedding(){const t=$('#wt').value.trim(),d=$('#wd').value;if(!t||!d)return toast('اكتب الاسم والتاريخ');const w={id:uid(),title:t,date:d};S.weddings.push(w);ui.wed=w.id;ui.sheet=null;saveC();render()}
+
+/* statements */
+const REPS=[['tkhalof','التخلفات','🔴','ليك عندهم فلوس وما جوش'],['tasfya','التصفية','⚫','جابوا نفس اللي ليك عندهم بالظبط'],['zyada','الزيادة','🟢','جابوا أكتر، الفرق له عندك'],['aqal','جابوا أقل','🟡','جابوا أقل، الباقي لسه ليك'],['cards','كروت الدعوة','🎴','']];
+function repText(w,key){const r=report(w),L=r[key],t=REPS.find(x=>x[0]===key);return `*كشف ${t[1]} - ${w.title}*\n${w.date}\n\n`+L.map((x,i)=>`${i+1}. ${x.p.name} (${x.p.village||'-'}) - ${key==='tasfya'?'متصفّي':n(x.diff)}`).join('\n')+`\n\nالعدد: ${L.length} · الإجمالي: ${n(L.reduce((a,x)=>a+x.diff,0))}`}
+function reports(){if(!S.weddings.length)return `<div class="card empty">ضيف فرحك الأول من تبويب "يوم الفرح".</div>`;const w=wed()||S.weddings[0],r=report(w);let body='';
+ if(ui.rep==='cards'){const g={red:[],black:[],blue:[],neg:[]};S.people.forEach(p=>g[color(p,w.id)].push(p));
+  body=['red','black','blue','neg'].map(c=>`<h3>${{red:'🔴 أحمر - ليك عندهم',black:'⚫ أسود - متصفّيين',blue:'🔵 أزرق - كارت تقدير',neg:'🟠 له عندك'}[c]} (${g[c].length})</h3>${g[c].map(p=>{const b=bal(p.id,w.id);return `<div class="pcard ${c}"><div><b>${cd(p)}${esc(p.name)}</b><br><span style="font-size:12px;color:var(--mut)">${esc(p.village)}</span></div><div class="amt">${c==='red'?n(b):c==='neg'?'له '+n(-b):''}</div></div>`}).join('')||'<div class="empty">فاضي</div>'}`).join('')}
+ else{const L=r[ui.rep],t=REPS.find(x=>x[0]===ui.rep);body=`<p style="color:var(--mut);margin:0 0 8px;font-size:14px">${t[3]}</p>`+(L.length?L.map(x=>`<div class="person"><span class="dot ${ui.rep==='tkhalof'?'red':ui.rep==='tasfya'?'black':'blue'}"></span><div class="pn"><b>${cd(x.p)}${esc(x.p.name)}</b><span>${esc(x.p.village)} · كان عليه ${n(x.prior)} · جاب ${n(x.g)}</span></div><div class="amt ${ui.rep==='zyada'?'neg':ui.rep==='tasfya'?'z':'pos'}">${ui.rep==='tasfya'?'✔':n(x.diff)}</div></div>`).join('')+`<div class="amt" style="margin-top:10px">${L.length} شخص · الإجمالي ${n(L.reduce((a,x)=>a+x.diff,0))}</div>`:'<div class="empty">مفيش حد في الكشف ده</div>')}
+ return `<div class="card noprint"><label>الفرح</label><select onchange="ui.wed=this.value;render()">${S.weddings.map(x=>`<option value="${x.id}" ${x.id===w.id?'selected':''}>${esc(x.title)} - ${x.date}</option>`).join('')}</select>
+ <div class="grid g3" style="margin-top:10px"><div class="stat s-red" style="padding:8px;font-size:11px">تخلفات<b style="font-size:18px">${r.tkhalof.length}</b></div><div class="stat s-dk" style="padding:8px;font-size:11px">تصفية<b style="font-size:18px">${r.tasfya.length}</b></div><div class="stat s-gr" style="padding:8px;font-size:11px">زيادة<b style="font-size:18px">${r.zyada.length}</b></div></div>
+ <div class="chips">${REPS.map(x=>`<span class="chip ${ui.rep===x[0]?'on':''}" onclick="ui.rep='${x[0]}';render()">${x[2]} ${x[1]}${x[0]!=='cards'?' ('+r[x[0]].length+')':''}</span>`).join('')}</div></div>
+ <div class="card"><h2>${esc(w.title)} · ${w.date}</h2>${body}</div>
+ <div class="card noprint"><div class="row">${ui.rep!=='cards'?`<button class="sm" onclick="shareRep()">📲 واتساب</button><button class="sm sec" onclick="csvRep()">📄 Excel</button>`:''}<button class="sm sec" onclick="window.print()">🖨️ طباعة / PDF</button></div></div>`}
+function shareRep(){const w=wed();window.open('https://wa.me/?text='+encodeURIComponent(repText(w,ui.rep)),'_blank')}
+function csvRep(){const w=wed(),L=report(w)[ui.rep];const rows=[['الكود','الاسم','البلد','كان عليه','جاب','الفرق']].concat(L.map(x=>[x.p.code,x.p.name,x.p.village,x.prior,x.g,x.diff]));const blob=new Blob(['\ufeff'+rows.map(r=>r.join(',')).join('\n')],{type:'text/csv'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='nuqta-'+ui.rep+'.csv';a.click()}
+function more(){return `<div class="card"><h2>الحساب</h2><div style="font-size:14px;color:var(--mut);line-height:1.9">${esc(curC.name)}<br>اشتراك ${esc(curC.plan)} · ينتهي ${arD(curC.exp)}</div></div>
+ <div class="card"><h2>معامل الرد المقترح</h2><div style="font-size:13px;color:var(--mut)">لما حد نقّطك، البرنامج يقترح ترد بكام (مثلًا ×1.3).</div><div class="row" style="margin-top:8px"><input id="fac" type="number" step="0.1" value="${S.settings.factor}"><button class="fit" onclick="S.settings.factor=Math.max(1,+$('#fac').value||1.3);saveC();toast('اتحفظ')">حفظ</button></div></div>
+ <div class="card"><h2>نسخة احتياطية</h2><div class="row"><button class="sec" onclick="backup()">⬇️ نزّل نسخة</button><button class="sec" onclick="$('#rf').click()">⬆️ استرجع</button></div><input id="rf" type="file" accept=".json" style="display:none" onchange="restore(this)"></div>
+ <div class="card"><div class="row"><button class="red" onclick="if(confirm('تمسح كل البيانات؟')){S=seed('');saveC();ui.wed=null;render()}">مسح الدفتر</button><button class="sec" onclick="if(confirm('تحمّل بيانات تجريبية؟')){S=seed('big');saveC();ui.wed='w1';render()}">بيانات تجريبية</button></div></div>
+ ${sess.imp?'':`<button class="sec w" onclick="logout()">تسجيل خروج</button>`}`}
+function backup(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download='nuqta-backup-'+ld()+'.json';a.click()}
+function restore(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.people||!d.tx)throw 0;S=d;saveC();render();toast('اتسترجعت النسخة')}catch(e){toast('الملف مش صالح')}};r.readAsText(f)}
+
+/* sheets */
+function sheetV(){const s=ui.sheet;
+ if(s==='look'){const q=norm(ui.lq),code=/^\d{3,}$/.test(ui.lq.trim());const L=q.length>=2||code?S.people.filter(p=>norm(p.name).includes(q)||(code&&String(p.code).includes(ui.lq.trim()))).slice(0,12):[];
+  return `<div class="sheet" onclick="if(event.target===this){ui.sheet=null;render()}"><div><h2>🔍 دوّر على أي اسم</h2><input id="lq" placeholder="اسم أو كود" value="${esc(ui.lq)}" oninput="ui.lq=this.value;ui._fl=true;render()" autocomplete="off">${L.map(p=>`<div class="person" onclick="ui.pid='${p.id}';ui.sheet='person';render()"><span class="dot ${color(p)}"></span><div class="pn"><b>${cd(p)}${esc(p.name)}</b><span>${esc(p.village||'')}</span></div><div class="amt ${bal(p.id)>0?'pos':bal(p.id)<0?'neg':'z'}">${stTxt(bal(p.id))}</div></div>`).join('')||`<div class="empty">اكتب حرفين من الاسم يظهر لك له كام وعليه كام</div>`}</div></div>`}
+ if(s==='evform'){return `<div class="sheet" onclick="if(event.target===this){ui.sheet=null;render()}"><div><h2>فرح جديد لحد تاني</h2><label>اسم صاحب الفرح</label><input id="evn" list="evl" autocomplete="off"><datalist id="evl">${S.people.map(p=>`<option value="${esc(p.name)}">`).join('')}</datalist><label>البلد</label><input id="evv"><label>التاريخ</label><input id="evd" type="date" value="${ld()}"><label>ملاحظة</label><input id="evt"><div class="row" style="margin-top:12px"><button onclick="saveEvent()">حفظ</button><button class="sec" onclick="ui.sheet=null;render()">إلغاء</button></div></div></div>`}
+ if(s==='newwed')return `<div class="sheet" onclick="if(event.target===this){ui.sheet=null;render()}"><div><h2>فرح جديد</h2><label>الاسم</label><input id="wt"><label>التاريخ</label><input id="wd" type="date" value="${ld()}"><button class="w" style="margin-top:12px" onclick="addWedding()">حفظ</button></div></div>`;
+ if(s==='pform'){const p=S.people.find(x=>x.id===ui.pid)||{};return `<div class="sheet" onclick="if(event.target===this){ui.sheet=null;render()}"><div><h2>${p.id?'تعديل':'شخص جديد'}</h2><label>الاسم</label><input id="pn" value="${esc(p.name)}"><label>البلد</label><input id="pv" value="${esc(p.village)}"><label>التليفون</label><input id="pp" inputmode="tel" value="${esc(p.phone)}">${p.id?'':`<label>ليك عنده كام من قبل؟</label><input id="po" type="number" inputmode="numeric">`}<div class="row" style="margin-top:12px"><button onclick="savePerson()">حفظ</button><button class="sec" onclick="ui.sheet=p.id?'person':null;render()">إلغاء</button></div></div></div>`}
+ if(s==='person'){const p=S.people.find(x=>x.id===ui.pid);if(!p)return '';const b=bal(p.id),T=S.tx.filter(t=>t.pid===p.id).sort((a,b)=>(b.date||'').localeCompare(a.date||''));const wn=id=>(S.weddings.find(w=>w.id===id)||{}).title;
+  return `<div class="sheet" onclick="if(event.target===this){ui.sheet=null;render()}"><div><div class="row"><div><h2 style="margin:0">${cd(p)}${esc(p.name)}</h2><span style="color:var(--mut);font-size:13px">${esc(p.village||'')} ${p.phone?'· '+esc(p.phone):''}</span></div><button class="sec sm fit" onclick="openPerson('${p.id}')">تعديل</button></div>
+  <div class="stat ${b>0?'s-red':b<0?'s-gold':'s-gr'}" style="margin:12px 0">${b>0?'ليك عنده':b<0?'له عندك':'متصفّي'}<b>${n(Math.abs(b))}</b>${b<0?`<span style="font-size:12px">المقترح تردّه: ${n(suggest(-b))}</span>`:''}</div>
+  <div class="row"><button class="sm" onclick="addTx('${p.id}','gave')">أنا نقّطته</button><button class="sm" onclick="addTx('${p.id}','got')">هو نقّطني</button>${b!==0?`<button class="sm sec" onclick="settle('${p.id}')">✔ سداد</button>`:''}</div>
+  ${p.phone?`<a href="tel:${esc(p.phone)}" style="display:block;text-align:center;margin-top:10px;color:var(--g);font-weight:700">📞 اتصل</a>`:''}
+  <h3 style="margin-top:14px">تاريخ المعاملات</h3><div class="tl">${T.length?T.map(t=>`<div><b>${{gave:'أنا نقّطته',got:'هو نقّطني',adj:'سداد'}[t.kind]} ${n(Math.abs(t.amt))}</b><small>${t.date||''} ${esc(wn(t.wid)||t.note||'')}</small><button class="sec sm" style="margin-top:4px" onclick="delTx2('${t.id}')">حذف</button></div>`).join(''):'<div class="empty">مفيش حركات</div>'}</div>
+  <button class="red sm" onclick="delPerson('${p.id}')">حذف الشخص</button></div></div>`}
+ return ''}
+function openPerson(id){ui.pid=id||null;ui.sheet='pform';render()}
+function savePerson(){const name=$('#pn').value.trim();if(!name)return toast('اكتب الاسم');let p=S.people.find(x=>x.id===ui.pid);
+ if(p){p.name=name;p.village=$('#pv').value.trim();p.phone=$('#pp').value.trim();ui.sheet='person'}else{const nr=nearM(name,$('#pv').value);if(!matchPerson(name,$('#pv').value).p&&nr.length&&confirm('قصدك "'+nr[0].name+'" الموجود قبل كده؟ موافق = هو، إلغاء = شخص جديد')){ui.pid=nr[0].id;ui.sheet='person';render();return}
+  p=findOrCreate(name,$('#pv').value);p.phone=$('#pp').value.trim();const o=Number($('#po')&&$('#po').value);if(o>0)S.tx.push({id:uid(),pid:p.id,kind:'gave',amt:o,date:ld(),note:'رصيد سابق'});ui.sheet=null}saveC();render()}
+function addTx(pid,k){const a=Number(prompt(k==='gave'?'نقّطته بكام؟':'نقّطك بكام؟'));if(!(a>0))return;S.tx.push({id:uid(),pid,kind:k,amt:a,date:ld(),note:''});saveC();render()}
+function settle(pid){const b=bal(pid),a=Number(prompt('تم سداد كام؟ (الرصيد '+n(Math.abs(b))+')',Math.abs(b)));if(!(a>0))return;S.tx.push({id:uid(),pid,kind:'adj',amt:b>0?-a:a,date:ld(),note:'تم السداد'});saveC();render();toast('اتسجل السداد')}
+function delTx2(id){if(!confirm('تحذف الحركة؟'))return;S.tx=S.tx.filter(t=>t.id!==id);saveC();render()}
+function delPerson(id){if(!confirm('تحذف الشخص وكل حركاته؟'))return;S.people=S.people.filter(p=>p.id!==id);S.tx=S.tx.filter(t=>t.pid!==id);ui.sheet=null;saveC();render()}
+function saveEvent(){const name=$('#evn').value.trim(),d=$('#evd').value;if(!name||!d)return toast('اكتب الاسم والتاريخ');const m=matchPerson(name,$('#evv').value);const p=m.p||findOrCreate(name,$('#evv').value);S.events.push({id:uid(),pid:p.id,date:d,note:$('#evt').value.trim(),done:false});ui.sheet=null;saveC();render();toast('اتضاف الفرح')}
+function evGave(id){const e=S.events.find(x=>x.id===id),p=S.people.find(x=>x.id===e.pid),b=bal(p.id),a=Number(prompt('نقّطت '+p.name+' بكام؟',b<0?suggest(-b):''));if(!(a>0))return;S.tx.push({id:uid(),pid:p.id,kind:'gave',amt:a,date:e.date,note:'فرحه'});e.done=true;saveC();render();toast('اتسجل')}
+function evDel(id){if(!confirm('تحذف الفرح؟'))return;S.events=S.events.filter(e=>e.id!==id);saveC();render()}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){}
+render();
+</script>
+</body>
+</html>
